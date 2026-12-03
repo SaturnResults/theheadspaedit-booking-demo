@@ -111,19 +111,18 @@
     .he-menu-toggle svg{display:none}
   }
 
-  /* ============ Hero: the treatment-menu photo fading into charcoal ============ */
-  .hero{position:relative;background:#211d19 url("https://images.squarespace-cdn.com/content/678e5ef1d84a510ae0089b07/2bc9ecf6-fed7-42c1-aaa9-b0363d43dca5/midnight-massage.jpg?format=1500w") 60% 30%/cover no-repeat}
-  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(23,23,21,.3) 0%,rgba(23,23,21,.7) 48%,rgba(23,23,21,.94) 80%,#171715 100%),linear-gradient(to right,rgba(23,23,21,.55),transparent 70%)}
-  .hero-in{position:relative;max-width:1180px;margin:0 auto;padding:clamp(56px,9vw,104px) 16px 118px}
-  .hero-in>*{max-width:640px}
+  /* ============ Hero: centred type on charcoal, closed with a short gold rule ============ */
+  .hero{background:var(--paper)}
+  .hero-in{max-width:760px;margin:0 auto;padding:clamp(48px,7vw,84px) 16px clamp(34px,4.5vw,52px);text-align:center}
+  .hero-in::after{content:"";display:block;width:56px;height:1px;margin:clamp(26px,3.5vw,36px) auto 0;background:var(--gold);opacity:.6}
   .hero h1{font-size:clamp(2.45rem,5.4vw,3.6rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0 .9rem;color:var(--ink)}
-  .hero-sub{color:var(--muted);font-size:15px;max-width:46ch}
-  .hero-meta{display:flex;flex-wrap:wrap;gap:.35rem 1.4rem;margin-top:1.1rem;font-size:13px;color:var(--ink-2)}
+  .hero-sub{color:var(--muted);font-size:15px;max-width:46ch;margin:0 auto}
+  .hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.4rem;margin-top:1.1rem;font-size:13px;color:var(--ink-2)}
   .hero-meta span{display:inline-flex;align-items:center;gap:.4rem}
   .hero-meta .star{color:var(--gold)}
 
   /* ============ Client booking layout ============ */
-  .page{max-width:1180px;margin:-74px auto 0;padding:0 16px 72px;position:relative}
+  .page{max-width:1180px;margin:0 auto;padding:0 16px 72px;position:relative}
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
   .layout.is-done{grid-template-columns:minmax(0,1fr)}
   .layout.is-done .summary{display:none}
@@ -407,9 +406,7 @@
     .layout{grid-template-columns:minmax(0,1fr)}
     .summary{display:none}
     .mbar.show{display:flex}
-    .page{margin-top:-60px}
     .panel{padding:20px 18px 26px}
-    .hero-in{padding-bottom:96px}
     .ob{grid-template-columns:1fr auto;gap:8px 14px}
     .ob-svc,.ob-client{grid-column:1/-1}
     .ob-total{grid-row:1;grid-column:2}
@@ -422,7 +419,7 @@
   }
   @media (max-width:560px){
     .form{grid-template-columns:1fr}
-    .hero-in{padding-top:36px}
+    .hero-in{padding:36px 16px 28px}
     .hero h1{margin-top:.4rem}
     .page{padding-inline:12px}
     .panel{padding:16px 14px 24px}
