@@ -111,8 +111,8 @@
     .he-menu-toggle svg{display:none}
   }
 
-  /* ============ Hero: centred type on charcoal, closed with a short gold rule ============ */
-  .hero{background:var(--paper)}
+  /* ============ Hero: centred type on a warm-to-charcoal fade, closed with a short gold rule ============ */
+  .hero{background:radial-gradient(ellipse 140% 100% at 50% 0%,#2f2621 0%,#241f1b 45%,var(--paper) 100%)}
   .hero-in{max-width:760px;margin:0 auto;padding:clamp(48px,7vw,84px) 16px clamp(34px,4.5vw,52px);text-align:center}
   .hero-in::after{content:"";display:block;width:56px;height:1px;margin:clamp(26px,3.5vw,36px) auto 0;background:var(--gold);opacity:.6}
   .hero h1{font-size:clamp(2.45rem,5.4vw,3.6rem);letter-spacing:-.045em;line-height:1.08;margin:.55rem 0 .9rem;color:var(--ink)}
@@ -183,7 +183,8 @@
   .touches-head{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:16px 18px}
   .touches-head b{display:block;font-family:var(--f-head);font-weight:400;font-size:20px;letter-spacing:-.02em;margin-top:3px}
   .touches-head small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
-  .touches-head .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(195,173,134,.5);display:grid;place-items:center;color:var(--gold);font-size:18px}
+  .touches-head .pm{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid rgba(195,173,134,.5);display:grid;place-items:center;color:var(--gold);transition:border-color .18s}
+  .touches-head:hover .pm{border-color:var(--gold)}
   .touch-list{border-top:1px solid var(--line);padding:6px 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;animation:fadeUp .25s var(--ease)}
   .touch{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;text-align:left;transition:background .18s}
   .touch:hover{background:rgba(195,173,134,.05)}
@@ -287,6 +288,20 @@
   .done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
   .done-links{margin-top:24px;font-size:14px;color:var(--muted);display:flex;gap:.4rem 1.4rem;justify-content:center;flex-wrap:wrap}
   .demo-note{margin-top:20px;font-size:12px;color:var(--dim)}
+
+  /* ============ Reviews (the site's "Real visits. Real words." block) ============ */
+  .reviews{max-width:1180px;margin:0 auto;padding:8px 16px 88px}
+  .reviews h2{font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.045em;margin-top:.6rem}
+  .reviews-sub{color:var(--muted);font-size:14px;margin-top:.7rem}
+  .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4vw,56px);margin-top:30px}
+  .review{display:flex;flex-direction:column;margin:0;padding:22px 0 18px;border-top:1px solid var(--line-2)}
+  .stars{color:#cbb38b;font-size:13px;letter-spacing:.2em}
+  .review blockquote{flex:1;margin:14px 0 14px}
+  .review blockquote p{font-size:clamp(19px,1.9vw,24px);line-height:1.42;color:#eee5d5;text-wrap:pretty}
+  .review figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:var(--muted)}
+  .review figcaption a{display:inline-flex;align-items:center;min-height:44px;color:#cbb38b;text-decoration:none;border-bottom:1px solid rgba(203,179,139,.45);transition:color .18s,border-color .18s}
+  .review figcaption a:hover{color:#e7d1aa;border-color:#cbb38b}
+  .reviews-more{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;font-size:14px}
 
   /* ============ Site footer (copied from theheadspaeditt.com) ============ */
   .he-footer{--footer-ink:#e7e1d6;--footer-muted:#c4beb2;--footer-metal:#c9b498;position:relative;z-index:2;display:grid;grid-template-columns:minmax(max-content,1fr) auto auto auto;grid-template-areas:"address phone contact socials";gap:0 clamp(16px,2.1vw,40px);align-items:center;padding:12px clamp(24px,4vw,80px);background:#171615;color:var(--footer-ink);font-size:12px;line-height:1.3}
@@ -413,6 +428,7 @@
     .ob-acts{grid-column:1/-1;justify-content:flex-start}
   }
   @media (max-width:700px){
+    .review-grid{grid-template-columns:1fr}
     .info-cards{grid-template-columns:1fr}
     .touch-list{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr}
@@ -494,6 +510,36 @@
       <aside class="summary" id="summary" aria-label="Your booking"></aside>
     </div>
   </main>
+
+  <!-- Reviews: the excerpts the site itself features, from Fresha and Google -->
+  <section class="reviews" aria-labelledby="reviews-title">
+    <p class="eyebrow">Reviews</p>
+    <h2 id="reviews-title">Real visits. <em>Real words.</em></h2>
+    <p class="reviews-sub">Selected excerpts from Fresha and Google.</p>
+    <div class="review-grid">
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote cite="https://maps.app.goo.gl/BHZuHVEkXX7QhSfR6"><p>“Felt a hundred tons lighter by the end of it! My hair felt amazing and smelt sensational.”</p></blockquote>
+        <figcaption><span>Inara</span><a href="https://maps.app.goo.gl/BHZuHVEkXX7QhSfR6" target="_blank" rel="noopener">Google review ↗</a></figcaption>
+      </figure>
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote cite="https://www.fresha.com/en-GB/a/the-headspa-edit-edgware-138a-high-street-m7ylhh2j?reviews=true&amp;reviewSearch=many+different+things"><p>“Who knew a scalp analysis would reveal so many different things!”</p></blockquote>
+        <figcaption><span>Ameeta S</span><a href="https://www.fresha.com/en-GB/a/the-headspa-edit-edgware-138a-high-street-m7ylhh2j?reviews=true&amp;reviewSearch=many+different+things" target="_blank" rel="noopener">Fresha review ↗</a></figcaption>
+      </figure>
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote cite="https://maps.app.goo.gl/UPUZjiPetnuNDF959"><p>“The atmosphere was incredibly welcoming and relaxing, with dim lighting, a comforting scent, and soothing ambient sounds.”</p></blockquote>
+        <figcaption><span>Laura</span><a href="https://maps.app.goo.gl/UPUZjiPetnuNDF959" target="_blank" rel="noopener">Google review ↗</a></figcaption>
+      </figure>
+      <figure class="review">
+        <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+        <blockquote cite="https://www.fresha.com/en-GB/a/the-headspa-edit-edgware-138a-high-street-m7ylhh2j?reviews=true&amp;reviewSearch=pure+bliss"><p>“My friend and I had the Signature Headspa Treatment and it was pure bliss!”</p></blockquote>
+        <figcaption><span>Faizah K</span><a href="https://www.fresha.com/en-GB/a/the-headspa-edit-edgware-138a-high-street-m7ylhh2j?reviews=true&amp;reviewSearch=pure+bliss" target="_blank" rel="noopener">Fresha review ↗</a></figcaption>
+      </figure>
+    </div>
+    <a class="link reviews-more" href="https://www.theheadspaeditt.com/reviews">Explore reviews ↗</a>
+  </section>
 </div>
 
 <!-- ============ STUDIO DIARY VIEW ============ -->
@@ -634,6 +680,7 @@ const forTwo = s => s.guests === 2 ? ' for two' : '';
 const ic = (d, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICON = {
   plus:  ic('<path d="M12 5v14M5 12h14"/>', 16),
+  minus: ic('<path d="M5 12h14"/>', 16),
   check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 16),
   x:     ic('<path d="M7 7l10 10M17 7L7 17"/>', 14),
   back:  ic('<path d="M15 5l-7 7 7 7"/>', 18),
@@ -823,7 +870,7 @@ function drawTouches() {
   $('#touches').innerHTML = `<div class="touches">
     <button class="touches-head" data-act="touches" aria-expanded="${open}" aria-controls="touch-list">
       <span><span class="eyebrow">Make your visit an occasion</span><b>Add finishing touches</b><small>Optional${n ? ` · ${n} added` : ''}. We’ll confirm availability and the total.</small></span>
-      <span class="pm" aria-hidden="true">${open ? '−' : '+'}</span>
+      <span class="pm" aria-hidden="true">${open ? ICON.minus : ICON.plus}</span>
     </button>
     <div class="touch-list" id="touch-list" ${open ? '' : 'hidden'}>${TOUCHES.map(t => {
       const on = state.touches.includes(t.id);
